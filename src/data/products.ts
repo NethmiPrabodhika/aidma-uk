@@ -1,0 +1,424 @@
+import printedJacket from '../assets/images/printed-label-jacket.jpg'
+import printedCollar from '../assets/images/printed-label-shirt-collar.jpg'
+import { photo } from './pages'
+
+/*
+ * Product categories, following "Products & Solutions" in the approved website copy
+ * (Aidma_Website_Content_With_Inspiration.docx). Each one has its own page at /products/<slug>.
+ * The one-line descriptions (`summary`) are the approved copy; the detail lists are drafts to confirm with AIDMA.
+ */
+
+export type Tone = 'sand' | 'oat' | 'stone' | 'taupe' | 'navy'
+
+export type Picture = {
+  src?: string
+  alt: string
+  tone?: Tone
+  position?: string
+  /** 'contain' shows the whole photo (e.g. a full hang tag) on a soft blurred copy of itself instead of cropping it. */
+  fit?: 'contain'
+}
+
+export const productGroups = ['Garment Labelling', 'Hangtags & Packaging', 'Trims & Accessories'] as const
+export type ProductGroup = (typeof productGroups)[number]
+
+/**
+ * A product category. The page copy (What is, At a glance, Why choose AIDMA, Made for) is in productPages.ts;
+ * products not listed there build those sections from the detail fields below.
+ */
+export type Product = {
+  slug: string
+  name: string
+  group: ProductGroup
+  tagline: string
+  summary: string
+  cover: Picture
+  gallery?: Picture[]
+  whatIs?: { title: string; body: string[] }
+  materials?: string[]
+  finishes?: string[]
+  customisation?: string[]
+  uses?: string[]
+  faqs?: { q: string; a: string }[]
+  closing?: string
+  note?: string
+  /** Narrower product pages that belong to this one (e.g. the printed label types). */
+  family?: string[]
+}
+
+const moq = { q: 'What is your minimum order quantity?', a: '[Minimum order quantity to be confirmed]. Tell us about your programme and we will advise on economical quantities.' }
+const sampling = { q: 'Can we see samples before bulk production?', a: 'Yes. We develop samples for approval before bulk production, so you can check materials, colours and finishes.' }
+
+export const products: Product[] = [
+  /* ---------------- Garment Labelling ---------------- */
+  {
+    slug: 'woven-labels',
+    name: 'Woven Labels',
+    group: 'Garment Labelling',
+    tagline: 'Brand, size and decorative labels',
+    summary: 'Brand, size and decorative labels in a range of yarns, textures, colours and finishes.',
+    cover: { src: photo('woven-labels-trio'), alt: 'Cream, sand and navy AIDMA woven labels' },
+    gallery: [
+      { src: photo('woven-labels-collection'), alt: 'AIDMA woven labels in cream, sand and navy on knitwear' },
+      { src: printedJacket, alt: 'Ivory AIDMA label inside a wool jacket' },
+      { src: printedCollar, alt: 'Satin AIDMA label inside a shirt collar' },
+      { src: photo('woven-label-sewing'), alt: 'An AIDMA label being sewn into a garment by hand' },
+      { src: photo('camel-coat-woven-label'), alt: 'AIDMA woven label inside a camel coat' },
+    ],
+    whatIs: {
+      title: 'Your identity, woven into the garment',
+      body: [
+        'A woven label is made on a loom: your logo and text are built from the threads themselves rather than printed on top, giving a crisp, durable and premium result.',
+        'We help you choose the yarn, texture and fold for each application, from fine-detail brand labels to soft labels for next-to-skin wear.',
+      ],
+    },
+    materials: ['Damask', 'Satin', 'Taffeta', 'Cotton', 'Recycled polyester yarns', 'Metallic yarns'],
+    finishes: ['Heat-cut or ultrasonic edges', 'Centre, end, loop and mitre folds', 'Iron-on or adhesive backing', 'Soft finishing', 'Laser-cut shapes'],
+    customisation: ['Thread colours matched to your references', 'Any size and shape', 'Brand, size and decorative labels as a set', 'Textures and weave structures'],
+    uses: ['Main brand labels', 'Size labels', 'Decorative labels', 'Loops and flag labels'],
+    faqs: [
+      { q: 'What is the difference between damask and satin?', a: 'Damask uses a fine, dense thread for sharp detail and durability. Satin has a smoother feel and a natural sheen, with slightly less fine detail.' },
+      { q: 'Can you match our brand colours?', a: 'Yes. Thread colours are matched to your references and confirmed on samples before production.' },
+      moq,
+    ],
+    closing: 'Small in size. Powerful in identity.',
+  },
+  {
+    slug: 'printed-labels',
+    name: 'Printed Labels',
+    group: 'Garment Labelling',
+    tagline: 'Branding, care, composition and size',
+    summary: 'Custom printed branding, care, composition and size labels, tailored to customer specifications.',
+    cover: { src: photo('care-labels-set'), alt: 'A set of printed AIDMA care and size labels' },
+    gallery: [
+      { src: photo('care-labels-set'), alt: 'A set of printed AIDMA care and size labels' },
+      { src: photo('rotary-satin-roll'), alt: 'Printed care labels on satin tape' },
+      { src: photo('rotary-pink-satin'), alt: 'Printed labels on pink satin' },
+      { src: photo('care-label-long'), alt: 'Long printed care label with barcode' },
+    ],
+    whatIs: {
+      title: 'Clear information, printed to your specification',
+      body: [
+        'Printed labels carry your branding and the information your garments need: care instructions, fibre composition, size and origin.',
+        'We set up layouts, symbols and languages from your specifications and buyer requirements, then print on tapes chosen for comfort and durability.',
+      ],
+    },
+    materials: ['Satin tapes', 'Nylon taffeta', 'Cotton tapes', 'Polyester', 'Recycled polyester tapes', 'Non-woven tapes'],
+    finishes: ['Rotary print', 'Screen print', 'Thermal transfer print', 'Multi-page care labels', 'Ultrasonic cut'],
+    customisation: ['Multi-language care content', 'Care symbols and composition', 'Sizes, style codes and variable data', 'Single or double-sided', 'Cut and fold to suit'],
+    uses: ['Brand labels', 'Care and composition labels', 'Size labels', 'Country of origin labels'],
+    faqs: [
+      { q: 'Can you print variable data such as sizes and style codes?', a: 'Yes. Sizes, style codes, batch numbers and barcodes can be printed from your order data.' },
+      { q: 'Will printed labels last through washing?', a: 'We select tapes and inks for the care conditions of the garment and confirm them on samples before bulk.' },
+      moq,
+    ],
+    closing: 'The information your customers rely on, made to last.',
+    family: ['care-labels', 'rotary-printed-labels', 'screen-printed-labels', 'thermal-transfer-labels'],
+  },
+  {
+    slug: 'care-labels',
+    name: 'Care Labels',
+    group: 'Garment Labelling',
+    tagline: 'Clear information. Built to last.',
+    summary: 'Care, composition, origin, size and product identification, printed to stay clear through the life of the garment.',
+    cover: { src: photo('care-labels-denim'), alt: 'Printed AIDMA care labels on denim' },
+    gallery: [
+      { src: photo('care-labels-denim'), alt: 'Printed AIDMA care labels on denim' },
+      { src: photo('care-label-black'), alt: 'Black printed care label' },
+      { src: photo('care-labels-cotton'), alt: 'Care labels with composition and symbols' },
+      { src: photo('care-labels-made-in-europe'), alt: 'Care labels made in Europe' },
+      { src: photo('care-label-on-fabric'), alt: 'Care label with barcode on fabric' },
+    ],
+  },
+  {
+    slug: 'rotary-printed-labels',
+    name: 'Rotary Printed Labels',
+    group: 'Garment Labelling',
+    tagline: 'Clear care information, at volume',
+    summary: 'Fast, sharp rotary printing on satin, nylon and polyester tapes for large runs.',
+    cover: { src: photo('rotary-satin-ribbons'), alt: 'AIDMA rotary printed satin ribbons in cream, sand and brown' },
+    gallery: [
+      { src: photo('rotary-satin-roll'), alt: 'Rotary printed labels on a white satin roll' },
+      { src: photo('rotary-canvas-care-label'), alt: 'Printed canvas care label' },
+      { src: photo('rotary-black-labels'), alt: 'Black printed labels on grey fabric' },
+      { src: photo('rotary-care-label-roll'), alt: 'Printed care labels on a roll' },
+    ],
+  },
+  {
+    slug: 'screen-printed-labels',
+    name: 'Screen Printed Labels',
+    group: 'Garment Labelling',
+    tagline: 'Bold colour, lasting finish',
+    summary: 'Rich, opaque colour on cotton, canvas and synthetic tapes, consistent across materials.',
+    cover: { src: photo('screen-printed-labels-set'), alt: 'AIDMA printed labels in cream, navy, gold and brown' },
+    gallery: [
+      { src: photo('screen-printing-press'), alt: 'AIDMA labels on a screen printing press' },
+      { src: photo('screen-printed-satin-labels'), alt: 'Screen printed labels on cream satin' },
+      { src: photo('screen-printed-black-labels'), alt: 'Screen printed black labels' },
+      { src: photo('screen-printed-canvas-labels'), alt: 'Screen printed canvas labels' },
+      { src: photo('screen-printed-brown-label'), alt: 'Screen printed brown label' },
+    ],
+  },
+  {
+    slug: 'thermal-transfer-labels',
+    name: 'Thermal Transfer Labels',
+    group: 'Garment Labelling',
+    tagline: 'Barcodes and variable data that last',
+    summary: 'Sizes, barcodes and batch data printed on demand, accurate from the factory to the shelf.',
+    cover: { src: photo('thermal-transfer-printer'), alt: 'Care label coming off a thermal transfer printer' },
+    gallery: [
+      { src: photo('thermal-transfer-printer'), alt: 'Care label coming off a thermal transfer printer' },
+      { src: photo('thermal-transfer-tags'), alt: 'Thermal transfer printed tags with sizes and prices' },
+      { src: photo('thermal-transfer-tags-beige'), alt: 'Thermal transfer printed tags on beige fabric' },
+    ],
+  },
+  {
+    slug: 'heat-transfers',
+    name: 'Heat Transfer Labels',
+    group: 'Garment Labelling',
+    tagline: 'Low-profile garment branding',
+    summary: 'Functional, low-profile garment branding for activewear, childrenswear, underwear and other apparel categories.',
+    cover: { src: photo('heat-transfer-tagless'), alt: 'Tagless heat transfer label being applied' },
+    gallery: [
+      { src: photo('heat-transfer-tagless'), alt: 'Tagless heat transfer label being applied' },
+      { src: photo('heat-transfer-collection'), alt: 'Heat transfer label collection' },
+      { src: photo('heat-transfer-navy-labels'), alt: 'Navy AIDMA Premium Wear heat transfer labels' },
+      { src: photo('heat-transfer-tee-print'), alt: 'AIDMA heat transfer neck print inside a cream T-shirt' },
+    ],
+    whatIs: {
+      title: 'Branding without a label to feel',
+      body: [
+        'A heat transfer is applied directly to the fabric with heat and pressure, so there is no sewn label against the skin.',
+        'It suits garments where comfort matters most, such as activewear, childrenswear and underwear, and can carry logos, sizes and care details.',
+      ],
+    },
+    materials: ['Transfer films', 'Stretch transfers for performance fabrics', 'Matt and gloss finishes'],
+    finishes: ['Single and multi-colour transfers', 'Tagless neck labels', 'Logos and decorative details'],
+    customisation: ['Size and placement to suit the garment', 'Colours matched to your references', 'Care and size information', 'Developed for the fabric and application'],
+    uses: ['Activewear', 'Childrenswear', 'Underwear', 'Other apparel categories'],
+    faqs: [
+      { q: 'Which fabrics are heat transfers suitable for?', a: 'Transfers are developed to suit the fabric and the garment. Share the fabric details and we will recommend the right option and test it on samples.' },
+      sampling,
+    ],
+    closing: 'Comfortable branding, carefully applied.',
+  },
+  {
+    slug: 'leather-and-rubber-labels',
+    name: 'Leather, Jacron & PU Patches',
+    group: 'Garment Labelling',
+    tagline: 'Distinctive patches and branding',
+    summary: 'Distinctive patches and decorative branding in a variety of textures, shapes and finishes.',
+    cover: { src: photo('leather-patch-denim-tags'), alt: 'Debossed leather AIDMA patch on denim jeans, with swing tags', position: '50% 60%' },
+    family: ['silicone-patches'],
+    gallery: [
+      { src: photo('leather-patch-back-pocket'), alt: 'AIDMA leather patch on the back of a pair of jeans' },
+    ],
+    whatIs: {
+      title: 'Branding with texture and depth',
+      body: [
+        'Leather and rubber labels add a tactile, three-dimensional detail to denim, outerwear, bags and accessories.',
+        'We develop each patch around your artwork and the garment, choosing material, shape and finish for the look you want.',
+      ],
+    },
+    materials: ['Leather', 'Jacron', 'PU', 'Rubber', 'Silicone'],
+    finishes: ['Deboss and emboss', 'Printed details', 'Laser engraving', 'Custom shapes'],
+    customisation: ['Shapes and sizes to your design', 'Colours matched to your references', 'Sew-on or heat-applied options'],
+    uses: ['Denim and trousers', 'Outerwear', 'Bags and accessories', 'Decorative branding'],
+    faqs: [sampling, moq],
+    closing: 'A detail you can feel.',
+  },
+  {
+    slug: 'silicone-patches',
+    name: 'Silicone Patches',
+    group: 'Garment Labelling',
+    tagline: 'Flexible, soft-touch, three-dimensional',
+    summary: 'Soft, raised silicone badges in colours matched to your brand, made for performance and sportswear.',
+    cover: { src: photo('silicone-patch-cream'), alt: 'Cream AIDMA silicone patch on white fabric' },
+    gallery: [
+      { src: photo('silicone-patch-olive'), alt: 'AIDMA patch on an olive T-shirt' },
+    ],
+  },
+
+  /* ---------------- Hangtags & Packaging ---------------- */
+  {
+    slug: 'hangtags-and-swing-tickets',
+    name: 'Hang Tags',
+    family: ['price-tickets'],
+    group: 'Hangtags & Packaging',
+    tagline: 'Paperboards, printing and finishes',
+    summary:
+      'Custom paperboards, printing and finishes, including embossing, foil stamping and die-cutting. Barcode, QR and variable data options are available according to requirements.',
+    cover: { src: photo('hang-tags-pair-square'), alt: 'Two AIDMA hang tags with cotton strings', fit: 'contain', position: '100% 50%' },
+    gallery: [
+      { src: photo('hang-tag-knit-landscape'), alt: 'AIDMA UK LTD hang tag with a leather cord on knitwear' },
+      { src: photo('hang-tag-embossed-navy'), alt: 'Ivory AIDMA hang tag with an embossed A and a navy edge', fit: 'contain' },
+      { src: photo('hang-tag-brown-tee'), alt: 'AIDMA hang tags on a brown T-shirt with a woven size label', fit: 'contain' },
+      { src: photo('hang-tag-kraft-premium'), alt: 'Kraft AIDMA Premium hang tag on linen', fit: 'contain' },
+      { src: photo('hang-tags-collection'), alt: 'A collection of AIDMA hang tags and labels' },
+    ],
+    whatIs: {
+      title: 'The first thing a customer touches',
+      body: [
+        'A hangtag introduces your brand before the garment is tried on. Board, texture and finish all say something about quality.',
+        'We develop tags and swing tickets with you, from board and print to finishing, strings and fasteners, with barcode, QR and variable data where required.',
+      ],
+    },
+    materials: ['Custom paperboards', 'Recycled and kraft boards', 'Textured papers', 'Duplex and triplex boards'],
+    finishes: ['Embossing and debossing', 'Foil stamping', 'Die-cutting', 'Spot UV and lamination'],
+    customisation: ['Barcodes and QR codes', 'Variable data', 'Strings, seals and fasteners', 'Shapes and sizes to your design'],
+    uses: ['Brand hangtags', 'Swing tickets', 'Price tickets', 'Story and collection tags'],
+    faqs: [
+      { q: 'Can you print barcodes and variable data on swing tickets?', a: 'Yes. Barcode, QR and variable data options are available according to your requirements.' },
+      { q: 'Do you supply strings and fasteners?', a: 'Yes. Tags can be supplied with strings, seals or fasteners to suit your garments.' },
+      moq,
+    ],
+    closing: 'A first impression worth holding on to.',
+  },
+  {
+    slug: 'price-tickets',
+    name: 'Price Tickets',
+    group: 'Hangtags & Packaging',
+    tagline: 'Accurate data, every ticket',
+    summary: 'Variable data price tickets printed to retailer templates: prices, sizes, barcodes and SKUs.',
+    cover: { src: photo('price-tickets-beige'), alt: 'AIDMA price tickets with barcodes' },
+    gallery: [
+      { src: photo('price-tickets-beige'), alt: 'AIDMA price tickets with barcodes' },
+      { src: photo('price-ticket-black'), alt: 'Black AIDMA price ticket' },
+    ],
+  },
+  {
+    slug: 'paper-and-cardboard-packaging',
+    name: 'Packaging & Shopping Bags',
+    group: 'Hangtags & Packaging',
+    tagline: 'Boxes, sleeves, bags and cartons',
+    summary: 'Retail boxes, gift boxes, sleeves, inserts, hosiery and underwear packaging, paper bags and garment cartons.',
+    cover: { src: photo('packaging-taupe-gift-set'), alt: 'Taupe AIDMA shopping bag and gift box with tissue', position: '50% 60%' },
+    gallery: [
+      { src: photo('packaging-shell-bags'), alt: 'Cream and green AIDMA paper bags with ribbon handles' },
+      { src: photo('packaging-brown-bag-set'), alt: 'Brown AIDMA shopping bag, box and thank-you card' },
+      { src: photo('packaging-gold-bags'), alt: 'Cream AIDMA shopping bags with gold rope handles' },
+      { src: photo('packaging-brown-tissue-box'), alt: 'Brown AIDMA gift box with printed tissue and a seal' },
+      { src: photo('packaging-cream-gift-box'), alt: 'Cream AIDMA gift box, bag, tissue and swing tag' },
+    ],
+    whatIs: {
+      title: 'Packaging that carries your brand',
+      body: [
+        'Packaging needs to present the product well, protect it and suit how it is handled and sold.',
+        'We develop retail and gift boxes, sleeves, inserts, hosiery and underwear packaging, paper bags and garment cartons, sampled before bulk.',
+      ],
+    },
+    materials: ['Paper and board', 'Recycled board', 'Kraft papers', 'Corrugated board'],
+    finishes: ['Foil and emboss', 'Matt and soft-touch lamination', 'Spot UV', 'Die-cut windows and handles'],
+    customisation: ['Custom sizes and structures', 'Inside and outside print', 'Inserts and sleeves', 'Recyclable options where suitable'],
+    uses: ['Retail boxes', 'Gift boxes', 'Hosiery and underwear packaging', 'Paper bags and garment cartons'],
+    faqs: [
+      { q: 'Do you make structural samples?', a: 'Yes. We make samples so you can check fit, strength and presentation before bulk production.' },
+      moq,
+    ],
+    closing: 'Packaging that arrives as beautifully as it leaves.',
+  },
+  {
+    slug: 'polybags-and-protective-packaging',
+    name: 'Polybags & Protective Packaging',
+    group: 'Hangtags & Packaging',
+    tagline: 'Garment protection',
+    summary: 'Garment protection solutions developed around handling, distribution and customer-specific performance requirements.',
+    cover: { src: photo('polybag-knit'), alt: 'Knitted jumper in a frosted AIDMA zip polybag', position: '50% 40%' },
+    gallery: [
+      { src: photo('polybag-frosted'), alt: 'Frosted AIDMA zip polybag with a QR code' },
+      { src: photo('polybags-stack'), alt: 'Garments packed in frosted AIDMA polybags' },
+      { src: photo('polybag-handles'), alt: 'Cream AIDMA polybags with die-cut handles' },
+      { src: photo('polybags-coloured'), alt: 'Navy, sand and brown AIDMA mailer polybags' },
+    ],
+    whatIs: {
+      title: 'Protection that fits the journey',
+      body: [
+        'Protective packaging keeps garments clean and undamaged from the factory to the customer.',
+        'We develop polybags and protective packaging around how your products are handled and distributed, and around your customers’ performance requirements.',
+      ],
+    },
+    materials: ['Polyethylene films', 'Recycled-content films', 'Alternative materials where suitable'],
+    finishes: ['Printed warnings and branding', 'Self-seal and resealable closures', 'Vent holes and hang holes'],
+    customisation: ['Sizes to suit each product', 'Film thickness to suit handling', 'Retailer-specific requirements'],
+    uses: ['Garment polybags', 'E-commerce packaging', 'Protective covers', 'Distribution packaging'],
+    faqs: [
+      { q: 'Can you meet retailer packaging requirements?', a: 'Share your retailer’s packaging requirements and we will develop options to meet them.' },
+      moq,
+    ],
+    closing: 'Delivered in the condition it was made.',
+  },
+  {
+    slug: 'self-adhesive-labels',
+    name: 'Self-Adhesive Labels',
+    group: 'Hangtags & Packaging',
+    tagline: 'Retail identification',
+    summary: 'Barcode labels, size strips, price and hygiene stickers and other retail identification products.',
+    cover: { src: photo('adhesive-denim-stack'), alt: 'AIDMA self-adhesive size labels on a stack of folded jeans', position: '50% 45%' },
+    gallery: [
+      { src: photo('adhesive-labels-denim'), alt: 'Self-adhesive size labels on folded jeans' },
+      { src: photo('adhesive-size-labels'), alt: 'Self-adhesive size labels on polo shirts' },
+    ],
+    whatIs: {
+      title: 'The details retail depends on',
+      body: [
+        'Self-adhesive labels carry the information stores and systems rely on: barcodes, sizes, prices and hygiene notices.',
+        'We print to your data and retailer templates, ready to apply on the production line.',
+      ],
+    },
+    materials: ['Self-adhesive papers', 'Self-adhesive films', 'Removable and permanent adhesives'],
+    finishes: ['Variable data printing', 'Kiss-cut stickers', 'Supplied on rolls or sheets'],
+    customisation: ['Barcodes', 'Size strips', 'Price stickers', 'Hygiene stickers'],
+    uses: ['Barcode labels', 'Size strips', 'Price and hygiene stickers', 'Carton and retail identification'],
+    faqs: [
+      { q: 'Can you print from our order data?', a: 'Yes. Variable data such as barcodes, sizes and prices can be printed from your order files.' },
+      moq,
+    ],
+    closing: 'Every detail correct, every time.',
+  },
+
+  /* ---------------- Trims & Accessories ---------------- */
+  {
+    slug: 'trims-and-accessories',
+    name: 'Complete Your Product',
+    group: 'Trims & Accessories',
+    tagline: 'Details that complete the garment',
+    summary:
+      'Metal plates and badges, cords, ribbons, buttons, tag fasteners, seals, woven tapes, webbing and decorative patches designed to complement the garment and brand identity.',
+    cover: { src: photo('labels-tags-flat-lay'), alt: 'AIDMA labels and tags laid out together' },
+    gallery: [
+      { src: photo('cover-option-sewing-boxes'), alt: 'An AIDMA label sewn into a garment beside a hang tag and branded boxes' },
+      { src: photo('hang-tags-collection'), alt: 'Hang tags, labels and size tabs' },
+      { src: photo('woven-labels-flat-lay'), alt: 'Woven labels and size tabs' },
+      { src: photo('cover-option-unboxing-flatlay'), alt: 'Open AIDMA box with a labelled garment, hang tag and trims' },
+    ],
+    whatIs: {
+      title: 'Consistent details, one partner',
+      body: [
+        'Trims carry your brand onto the outside of the garment. Developing them with your labels and tags keeps colours, finishes and timing aligned.',
+        'We develop trims and accessories to your artwork and coordinate them with the rest of your labelling and packaging.',
+      ],
+    },
+    materials: ['Metal', 'Cords and ribbons', 'Woven tapes and webbing', 'Buttons', 'Decorative patches'],
+    finishes: ['Engraving and embossing', 'Plated and coloured metal finishes', 'Printed and woven details'],
+    customisation: ['Shapes and sizes to your design', 'Colours matched to your references', 'Seals and tag fasteners'],
+    uses: ['Metal plates and badges', 'Cords and ribbons', 'Buttons and fasteners', 'Tapes, webbing and patches'],
+    faqs: [{ q: 'Can you match trims to our labels?', a: 'Yes. Developing trims alongside your labels and tags helps keep colours and finishes consistent across the garment.' }, moq],
+    closing: 'The finishing touch, finished properly.',
+  },
+]
+
+export const getProduct = (slug?: string) => products.find((p) => p.slug === slug)
+
+/** The main products, without the ones that sit under another (care labels under printed labels…), for short lists. */
+export const mainProducts = products.filter((p) => !products.some((o) => o.family?.includes(p.slug)))
+
+/** Old product addresses and where they now live (used for redirects). */
+export const productRedirects: Record<string, string> = {
+  'care-and-size-labels': 'care-labels',
+  'hang-tags': 'hangtags-and-swing-tickets',
+  adhesives: 'self-adhesive-labels',
+  patches: 'leather-and-rubber-labels',
+  'complete-your-product': 'trims-and-accessories',
+  packaging: 'paper-and-cardboard-packaging',
+  'sublimation-and-dtf-printing': 'heat-transfers',
+}
